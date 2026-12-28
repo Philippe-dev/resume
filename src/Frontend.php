@@ -47,9 +47,10 @@ class Frontend
 
     public static function resumeSimpleMenu(ArrayObject $attr): string
     {
-        if (!(bool) App::blog()->settings->system->simpleMenu_active) {
+        if (!(bool) App::blog()->settings()->get('system')->get('simpleMenu_active')) {
             return '';
         }
+        
 
         $class       = isset($attr['class']) ? trim($attr['class']) : '';
         $id          = isset($attr['id']) ? trim($attr['id']) : '';
@@ -70,11 +71,11 @@ class Frontend
     {
         $ret = '';
 
-        if (!(bool) App::blog()->settings->system->simpleMenu_active) {
-            return $ret;
+        if (!(bool) App::blog()->settings()->get('system')->get('simpleMenu_active')) {
+            return '';
         }
 
-        $menu = App::blog()->settings->system->simpleMenu;
+        $menu = App::blog()->settings()->get('system')->get('simpleMenu');
         if (is_array($menu)) {
             // Current relative URL
             $url     = $_SERVER['REQUEST_URI'];
@@ -170,7 +171,7 @@ class Frontend
 
     public static function resumeUserColorsHelper(): string
     {
-        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
+        $style = App::blog()->settings()->get('themes')->get(My::id() . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {
@@ -202,7 +203,7 @@ class Frontend
     {
         $resume_default_image_url = My::fileURL('/img/profile.jpg');
 
-        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
+        $style = App::blog()->settings()->get('themes')->get(My::id() . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {

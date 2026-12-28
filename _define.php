@@ -13,9 +13,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Resume',
         'A simple Bootstrap 5 blog theme',
         'Philippe aka amalgame and contributors',
-        '6.6',
+        '7.0',
         [
-            'date'              => '2026-11-07T00:00:18+0100',
+            'date'              => '2026-12-28T00:00:18+0100',
             'requires'          => [['core', '2.40']],
             'standalone_config' => true,
             'type'              => 'theme',
