@@ -1,6 +1,6 @@
 # Resume
 
-![Release 7.0](https://img.shields.io/badge/Release-7.0-b7d7ee)
+![Release 7.1](https://img.shields.io/badge/Release-7.1-b7d7ee)
 ![License MIT](https://img.shields.io/badge/License-MIT-a5cc52)
 ![Dotclear 2.40](https://img.shields.io/badge/Dotclear-2.40-137bbb)
 

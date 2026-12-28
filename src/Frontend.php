@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief Resume, a theme for Dotclear 2
  *
@@ -50,7 +51,6 @@ class Frontend
         if (!(bool) App::blog()->settings()->get('system')->get('simpleMenu_active')) {
             return '';
         }
-        
 
         $class       = isset($attr['class']) ? trim($attr['class']) : '';
         $id          = isset($attr['id']) ? trim($attr['id']) : '';
@@ -201,19 +201,28 @@ class Frontend
 
     public static function resumeUserImageSrcHelper(): string
     {
-        $resume_default_image_url = My::fileURL('/img/profile.jpg');
+        $resume_default_image_url = App::blog()->getQmarkURL() . 'tf=/img/profile.jpg';
 
-        $style = App::blog()->settings()->get('themes')->get(My::id() . '_style');
+        $theme = App::blog()->settings()->get('system')->getStr('theme', false);
+        $style = App::blog()->settings()->get('themes')->get($theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {
             $style = [];
         }
-        if (!isset($style['resume_user_image']) || empty($style['resume_user_image'])) {
-            $style['resume_user_image'] = $resume_default_image_url;
-        }
 
-        return $style['resume_user_image'];
+        if (is_array($style) && isset($style['resume_user_image']) && is_string($style['resume_user_image']) && $style['resume_user_image'] !== '') {
+            $scheme = is_string($scheme = parse_url($style['resume_user_image'], PHP_URL_SCHEME)) ? $scheme : '';
+            if ($scheme !== '') {
+                $img_url = $style['resume_user_image'];
+            } else {
+                $img_url = $resume_default_image_url;
+            }
+        } else {
+            $img_url = $resume_default_image_url;
+        }
+        
+        return $img_url;
     }
 
     public static function resumeSocialLinks(): string
